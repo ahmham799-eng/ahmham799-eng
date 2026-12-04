@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤمن محمد السيد مسلم | CV & Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #f8fafc;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', Tahoma, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      color: var(--primary);
+    }
+
+    .role {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+
+    section {
+      padding: 20px 0;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .meta {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 28px 0 40px;
+    }
+
+    @media print {
+      .navbar, .controls, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .hero-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" id="brandName">مؤمن مسلم</a>
+      <div class="nav-links">
+        <a href="#experience" id="navExp">الخبرات</a>
+        <a href="#projects" id="navProj">المشاريع</a>
+        <a href="#skills" id="navSkills">المهارات</a>
+        <a href="#contact" id="navContact">التواصل</a>
+      </div>
+      <div class="controls">
+        <button class="btn" id="langBtn" type="button">English</button>
+        <button class="btn" id="themeBtn" type="button">ليلي</button>
+        <button class="btn btn-primary" id="printBtn" type="button">PDF / طباعة</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <span class="badge" id="badgeText">محاسبة • قواعد بيانات • أتمتة الأنظمة</span>
+        <h1 id="heroName">مؤمن محمد السيد مسلم</h1>
+        <p class="role" id="heroRole">محاسب ومطور أنظمة إدارة وبيانات (Excel VBA - Microsoft Access - Power BI)</p>
+        <p class="summary" id="heroSummary">
+          أعمل في المحاسبة وإدارة الخزينة والمخازن والعمليات التشغيلية، وأصمم أنظمة محاسبية ومخزنية وتقارير تحليلية تساعد فرق العمل على متابعة البيانات بدقة وتقليل العمل اليدوي.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="experience">
+      <h2 class="section-title" id="expTitle">الخبرات العملية</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3 id="exp1Title">المحاسبة والعمليات التشغيلية والمخازن</h3>
+          <div class="meta" id="exp1Meta">متابعة الخزينة • المخازن • الحضور والرواتب</div>
+          <p id="exp1Desc">إدارة دفاتر الخزينة وحركة الأصناف والرواتب، وتنظيم البيانات التشغيلية لضمان دقة الأرصدة وسهولة المراجعة.</p>
+        </article>
+        <article class="card">
+          <h3 id="exp2Title">حسابات الإنتاج والتكاليف والمراجعة</h3>
+          <div class="meta" id="exp2Meta">تحليل الإنتاج • العملاء والموردين</div>
+          <p id="exp2Desc">متابعة دورة العمل والإنتاج وتحليل الاستهلاك ومراجعة حسابات العملاء والموردين وإعداد تقارير الأداء.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title" id="projTitle">المشاريع والأنظمة</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3 id="p1Title">نظام محاسبة وخزينة ومخازن (Access)</h3>
+          <p id="p1Short">قاعدة بيانات بصلاحيات مستخدمين وكشوف حسابات وتصدير تقارير Excel وPDF.</p>
+          <div class="tags">
+            <span class="tag">Access</span>
+            <span class="tag">VBA</span>
+            <span class="tag">PDF / Excel</span>
+          </div>
+          <button class="btn no-print" type="button" onclick="openProject(0)" id="detailsBtn0">تفاصيل المشروع</button>
+        </article>
+
+        <article class="card">
+          <h3 id="p2Title">أنظمة مخازن وحركة يومية (Excel VBA)</h3>
+          <p id="p2Short">واجهات إدخال ومتابعة حركة الأصناف والأرصدة والتنبيهات بشكل منظم.</p>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">VBA</span>
+            <span class="tag">Inventory</span>
+          </div>
+          <button class="btn no-print" type="button" onclick="openProject(1)" id="detailsBtn1">تفاصيل المشروع</button>
+        </article>
+
+        <article class="card">
+          <h3 id="p3Title">لوحة متابعة المبيعات (Power BI)</h3>
+          <p id="p3Short">تقارير تفاعلية لمتابعة المبيعات والمؤشرات الرئيسية مع تهيئة العرض للموبايل.</p>
+          <div class="tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Analytics</span>
+          </div>
+          <button class="btn no-print" type="button" onclick="openProject(2)" id="detailsBtn2">تفاصيل المشروع</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title" id="skillsTitle">المهارات</h2>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Excel VBA & UserForms</span>
+          <span class="tag">Microsoft Access</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">General Accounting</span>
+          <span class="tag">Inventory & Treasury</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title" id="contactTitle">التواصل</h2>
+      <div class="card">
+        <p id="contactNote">يمكنك تعديل بيانات التواصل التالية داخل الكود ببياناتك الفعلية:</p>
+        <p><strong id="emailLabel">البريد الإلكتروني:</strong> ahmham799@gmail.com</p>
+        <p style="margin-bottom:0;"><strong id="phoneLabel">الهاتف / واتساب:</strong>01016598179</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="projectModal" onclick="closeOnBackdrop(event)">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top:0;"></h3>
+      <p id="modalDesc" style="color:var(--muted);"></p>
+      <button class="btn btn-primary" type="button" id="closeModalBtn" onclick="closeProject()">إغلاق</button>
+    </div>
+  </div>
+
+  <footer>
+    <span id="footerText">مؤمن محمد السيد مسلم — السيرة الذاتية ومعرض الأعمال</span>
+  </footer>
+
+  <script>
+    const projectsData = [
+      {
+        arTitle: "نظام محاسبة وخزينة ومخازن (Microsoft Access)",
+        arDesc: "تطوير نظام متكامل يدير تسجيل الحركات، الخزينة، أرصدة المخازن، كشوف الحسابات التراكمية للعملاء والموردين، وصلاحيات المستخدمين مع إمكانية التصدير إلى Excel وPDF.",
+        enTitle: "Accounting, Treasury & Inventory System (Access)",
+        enDesc: "Built a multi-module database system covering journal entries, treasury, stock balances, cumulative customer/supplier statements, user permissions, and Excel/PDF export."
+      },
+      {
+        arTitle: "أنظمة إدارة المخازن والحركة اليومية (Excel VBA)",
+        arDesc: "بناء شيتات ومنظومات إدخال ومتابعة لحركة الأصناف والمخزون اليومي مع تقارير ملخصة وتنسيقات شرطية لتسهيل المراجعة اليومية.",
+        enTitle: "Inventory & Daily Movement Systems (Excel VBA)",
+        enDesc: "Developed structured Excel workbooks and VBA workflows for daily stock movements, balance tracking, and conditional formatting."
+      },
+      {
+        arTitle: "لوحة متابعة وتحليل المبيعات (Power BI)",
+        arDesc: "تصميم لوحة مؤشرات تفاعلية لعرض أداء المبيعات والفترات الزمنية المختلفة مع ضبط تخطيط العرض على الهاتف.",
+        enTitle: "Sales Performance Dashboard (Power BI)",
+        enDesc: "Designed an interactive Power BI sales dashboard with clear KPIs and mobile layout optimization."
+      }
+    ];
+
+    let currentLang = "ar";
+    const themeBtn = document.getElementById("themeBtn");
+    const langBtn = document.getElementById("langBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      updateButtonLabels();
+    });
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      const root = document.getElementById("htmlRoot");
+      root.lang = currentLang;
+      root.dir = currentLang === "ar" ? "rtl" : "ltr";
+      applyLanguage();
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    function updateButtonLabels() {
+      const isDark = document.body.classList.contains("dark");
+      if (currentLang === "ar") {
+        themeBtn.textContent = isDark ? "نهاري" : "ليلي";
+        langBtn.textContent = "English";
+        printBtn.textContent = "PDF / طباعة";
+      } else {
+        themeBtn.textContent = isDark ? "Light" : "Dark";
+        langBtn.textContent = "العربية";
+        printBtn.textContent = "Print / PDF";
+      }
+    }
+
+    function applyLanguage() {
+      const ar = currentLang === "ar";
+      document.getElementById("brandName").textContent = ar ? "مؤمن مسلم" : "Moamen Mosallam";
+      document.getElementById("navExp").textContent = ar ? "الخبرات" : "Experience";
+      document.getElementById("navProj").textContent = ar ? "المشاريع" : "Projects";
+      document.getElementById("navSkills").textContent = ar ? "المهارات" : "Skills";
+      document.getElementById("navContact").textContent = ar ? "التواصل" : "Contact";
+      document.getElementById("badgeText").textContent = ar ? "محاسبة • قواعد بيانات • أتمتة الأنظمة" : "Accounting • Databases • Systems Automation";
+      document.getElementById("heroName").textContent = ar ? "مؤمن محمد السيد مسلم" : "Moamen Mohamed El-Sayed Mosallam";
+      document.getElementById("heroRole").textContent = ar
+        ? "محاسب ومطور أنظمة إدارة وبيانات (Excel VBA - Microsoft Access - Power BI)"
+        : "Accountant & Data/Systems Developer (Excel VBA - Microsoft Access - Power BI)";
+      document.getElementById("heroSummary").textContent = ar
+        ? "أعمل في المحاسبة وإدارة الخزينة والمخازن والعمليات التشغيلية، وأصمم أنظمة محاسبية ومخزنية وتقارير تحليلية تساعد فرق العمل على متابعة البيانات بدقة وتقليل العمل اليدوي."
+        : "Working across accounting, treasury, inventory, and operations while building structured accounting/inventory systems and BI reports that improve accuracy and reduce manual work.";
+
+      document.getElementById("expTitle").textContent = ar ? "الخبرات العملية" : "Work Experience";
+      document.getElementById("exp1Title").textContent = ar ? "المحاسبة والعمليات التشغيلية والمخازن" : "Accounting, Operations & Inventory";
+      document.getElementById("exp1Meta").textContent = ar ? "متابعة الخزينة • المخازن • الحضور والرواتب" : "Treasury • Inventory • Attendance & Payroll";
+      document.getElementById("exp1Desc").textContent = ar
+        ? "إدارة دفاتر الخزينة وحركة الأصناف والرواتب، وتنظيم البيانات التشغيلية لضمان دقة الأرصدة وسهولة المراجعة."
+        : "Managing treasury ledgers, stock movements, and payroll while organizing operational data for accurate balances.";
+
+      document.getElementById("exp2Title").textContent = ar ? "حسابات الإنتاج والتكاليف والمراجعة" : "Production Accounting, Costs & Auditing";
+      document.getElementById("exp2Meta").textContent = ar ? "تحليل الإنتاج • العملاء والموردين" : "Production Analysis • Customers & Suppliers";
+      document.getElementById("exp2Desc").textContent = ar
+        ? "متابعة دورة العمل والإنتاج وتحليل الاستهلاك ومراجعة حسابات العملاء والموردين وإعداد تقارير الأداء."
+        : "Tracking production cycles, consumption analysis, customer/supplier account reconciliation, and performance reports.";
+
+      document.getElementById("projTitle").textContent = ar ? "المشاريع والأنظمة" : "Projects & Systems";
+      document.getElementById("p1Title").textContent = projectsData[0][ar ? "arTitle" : "enTitle"];
+      document.getElementById("p2Title").textContent = projectsData[1][ar ? "arTitle" : "enTitle"];
+      document.getElementById("p3Title").textContent = projectsData[2][ar ? "arTitle" : "enTitle"];
+
+      document.getElementById("p1Short").textContent = ar
+        ? "قاعدة بيانات بصلاحيات مستخدمين وكشوف حسابات وتصدير تقارير Excel وPDF."
+        : "Database system with user permissions, account statements, and Excel/PDF export.";
+      document.getElementById("p2Short").textContent = ar
+        ? "واجهات إدخال ومتابعة حركة الأصناف والأرصدة والتنبيهات بشكل منظم."
+        : "Structured sheets and workflows for daily stock movement and balance tracking.";
+      document.getElementById("p3Short").textContent = ar
+        ? "تقارير تفاعلية لمتابعة المبيعات والمؤشرات الرئيسية مع تهيئة العرض للموبايل."
+        : "Interactive sales KPI reporting with mobile layout support.";
+
+      [0, 1, 2].forEach(i => {
+        document.getElementById("detailsBtn" + i).textContent = ar ? "تفاصيل المشروع" : "Project Details";
+      });
+
+      document.getElementById("skillsTitle").textContent = ar ? "المهارات" : "Skills";
+      document.getElementById("contactTitle").textContent = ar ? "التواصل" : "Contact";
+      document.getElementById("contactNote").textContent = ar
+        ? "يمكنك تعديل بيانات التواصل التالية داخل الكود ببياناتك الفعلية:"
+        : "Update the contact details below in the code with your real information:";
+      document.getElementById("emailLabel").textContent = ar ? "البريد الإلكتروني:" : "Email:";
+      document.getElementById("phoneLabel").textContent = ar ? "الهاتف / واتساب:" : "Phone / WhatsApp:";
+      document.getElementById("closeModalBtn").textContent = ar ? "إغلاق" : "Close";
+      document.getElementById("footerText").textContent = ar
+        ? "مؤمن محمد السيد مسلم — السيرة الذاتية ومعرض الأعمال"
+        : "Moamen Mohamed El-Sayed Mosallam — CV & Portfolio";
+
+      updateButtonLabels();
+    }
+
+    function openProject(index) {
+      const item = projectsData[index];
+      const ar = currentLang === "ar";
+      document.getElementById("modalTitle").textContent = ar ? item.arTitle : item.enTitle;
+      document.getElementById("modalDesc").textContent = ar ? item.arDesc : item.enDesc;
+      document.getElementById("projectModal").classList.add("open");
+    }
+
+    function closeProject() {
+      document.getElementById("projectModal").classList.remove("open");
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target.id === "projectModal") closeProject();
+    }
+  </script>
+</body>
+</html>
